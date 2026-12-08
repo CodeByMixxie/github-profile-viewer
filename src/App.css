@@ -1,0 +1,23 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@900&family=Space+Grotesk:wght@400;600&display=swap");
+
+:root {
+  --bg: #0d0d0d;
+  --card: #224f10;
+  --text: #eaffd0;
+  --accent: #b0e454;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Space Grotesk", sans-serif; }
+main { max-width: 700px; margin: auto; padding: 24px 16px; text-align: center; }
+h1 { font-family: "Fraunces", serif; font-size: 2.5rem; color: var(--accent); }
+h2 { font-family: "Fraunces", serif; }
+a { color: var(--accent); }
+
+.search { display: flex; gap: 8px; }
+.search input { flex: 1; min-width: 0; padding: 12px; background: var(--bg); color: var(--text); border: 2px solid var(--card); border-radius: 6px; font: inherit; }
+.search input:focus { outline: none; border-color: var(--accent); }
+.search button { padding: 12px 20px; background: var(--accent); color: var(--bg); border: 0; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+.search button:disabled { opacity: 0.6; cursor: wait; }
+
+.card { margin-top: 24px; padding: 24px; background: var(--card); border-radius: 6px; }
+.card img { width: 120px; border-radius: 50%; border: 3px solid var(--accent); }
