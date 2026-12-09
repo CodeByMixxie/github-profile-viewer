@@ -2,16 +2,19 @@ import { useState } from "react";
 import SearchBar from "./components/SearchBar";
 import ProfileCard from "./components/ProfileCard";
 import "./App.css";
+import RepoList from "./components/RepoList";
 
 export default function App() {
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [repos, setRepos] = useState([]);
 
   async function searchUser(username) {
     setLoading(true);
     setError("");
     setUser(null);
+    setRepos([]);
     try {
       const res = await fetch(
         `https://api.github.com/users/${encodeURIComponent(username)}`
@@ -20,7 +23,13 @@ export default function App() {
       if (res.status === 403 || res.status === 429)
         throw new Error("Rate limit hit, try again later ⏳");
       if (!res.ok) throw new Error("Something went wrong");
-      setUser(await res.json());
+      const userData = await res.json();
+      const repoRes = await fetch(
+        `https://api.github.com/users/${userData.login}/repos?per_page=100&sort=updated`
+      );
+      if (!repoRes.ok) throw new Error("Couldn't load repos, try again later ⏳");
+      setRepos(await repoRes.json());
+      setUser(userData);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -34,6 +43,7 @@ export default function App() {
       <SearchBar onSearch={searchUser} loading={loading} />
       {error && <p role="alert">{error}</p>}
       {user && <ProfileCard user={user} />}
+      {user && <RepoList repos={repos} />}
     </main>
   );
 }

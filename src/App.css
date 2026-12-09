@@ -21,3 +21,8 @@ a { color: var(--accent); }
 
 .card { margin-top: 24px; padding: 24px; background: var(--card); border-radius: 6px; }
 .card img { width: 120px; border-radius: 50%; border: 3px solid var(--accent); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; text-align: left; }
+.repo { padding: 16px; border: 2px solid var(--card); border-radius: 6px; overflow-wrap: anywhere; }
+.repo:hover { border-color: var(--accent); }
+.top .repo { background: var(--card); }
