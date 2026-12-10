@@ -1,14 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import SearchBar from "./components/SearchBar";
 import ProfileCard from "./components/ProfileCard";
-import "./App.css";
 import RepoList from "./components/RepoList";
+import "./App.css";
 
 export default function App() {
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [repos, setRepos] = useState([]);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem("theme") || "dark";
+    } catch {
+      return "dark";
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      /* ignore */
+    }
+  }, [theme]);
 
   async function searchUser(username) {
     setLoading(true);
@@ -39,6 +55,12 @@ export default function App() {
 
   return (
     <main>
+      <button
+        className="theme-toggle"
+        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      >
+        {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
+      </button>
       <h1>GitHub Profile Viewer</h1>
       <SearchBar onSearch={searchUser} loading={loading} />
       {error && <p role="alert">{error}</p>}
