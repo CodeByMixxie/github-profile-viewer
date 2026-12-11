@@ -2,7 +2,7 @@
 
 Search any GitHub username and explore their profile, repos, languages and recent activity.
 
-**Live demo:** [your-link-here]
+Live demo: https://github-profile-viewer-lake.vercel.app
 
 ## Features
 - Profile search with error and rate limit handling
