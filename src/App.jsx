@@ -96,7 +96,6 @@ export default function App() {
       {user && <LanguageChart repos={repos} />}
       {user && <ActivityFeed events={events} />}
       {user && <RepoList repos={repos} />}
-      <footer>Built with React + the GitHub API 💚</footer>
     </main>
   );
 }
