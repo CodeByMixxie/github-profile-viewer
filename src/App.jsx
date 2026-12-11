@@ -3,6 +3,7 @@ import SearchBar from "./components/SearchBar";
 import ProfileCard from "./components/ProfileCard";
 import RepoList from "./components/RepoList";
 import "./App.css";
+import LanguageChart from "./components/LanguageChart";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -65,6 +66,7 @@ export default function App() {
       <SearchBar onSearch={searchUser} loading={loading} />
       {error && <p role="alert">{error}</p>}
       {user && <ProfileCard user={user} />}
+      {user && <LanguageChart repos={repos} />}
       {user && <RepoList repos={repos} />}
     </main>
   );
