@@ -1,16 +1,31 @@
-# React + Vite
+# GitHub Profile Viewer
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Search any GitHub username and explore their profile, repos, languages and recent activity.
 
-Currently, two official plugins are available:
+**Live demo:** [your-link-here]
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Profile search with error and rate limit handling
+- Repo list with filter by name and language, hide forks, and sort by stars, forks, last updated or name
+- Top repos highlights
+- Language chart (repos by primary language)
+- Recent public activity feed
+- Dev personality card (simple rule-based traits)
+- Light and dark mode, remembered between visits
 
-## React Compiler
+## Tech Stack
+React, Vite, Recharts, GitHub REST API
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run Locally
+    npm install
+    npm run dev
 
-## Expanding the Oxlint configuration
+## Notes
+- Uses GitHub's unauthenticated API (60 requests per hour). For more, create a personal access token and put it in `.env.local` as `VITE_GITHUB_TOKEN`.
+- Loads up to 100 repos per user and only recent public activity.
+- GitHub doesn't expose repo views publicly, so sorting uses stars, forks and last updated.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Future Improvements
+- Serverless proxy to keep an API token private
+- Compare two profiles side by side
+- Shareable profile URLs

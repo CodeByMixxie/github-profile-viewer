@@ -87,11 +87,16 @@ export default function App() {
       <h1>GitHub Profile Viewer</h1>
       <SearchBar onSearch={searchUser} loading={loading} />
       {error && <p role="alert">{error}</p>}
+      {loading && <p className="hint">Fetching profile... ⏳</p>}
+      {!user && !loading && !error && (
+        <p className="hint">Try searching a username, like CodeByMixxie 👀</p>
+      )}
       {user && <ProfileCard user={user} />}
       {user && <PersonalityCard repos={repos} events={events} />}
       {user && <LanguageChart repos={repos} />}
       {user && <ActivityFeed events={events} />}
       {user && <RepoList repos={repos} />}
+      <footer>Built with React + the GitHub API 💚</footer>
     </main>
   );
 }
