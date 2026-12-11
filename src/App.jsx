@@ -89,7 +89,7 @@ export default function App() {
       {error && <p role="alert">{error}</p>}
       {loading && <p className="hint">Fetching profile... ⏳</p>}
       {!user && !loading && !error && (
-        <p className="hint">Try searching a username, like CodeByMixxie 👀</p>
+        <p className="hint">Try searching a username</p>
       )}
       {user && <ProfileCard user={user} />}
       {user && <PersonalityCard repos={repos} events={events} />}
