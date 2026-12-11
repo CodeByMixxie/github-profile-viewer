@@ -1,15 +1,22 @@
 import { useState, useEffect } from "react";
 import SearchBar from "./components/SearchBar";
 import ProfileCard from "./components/ProfileCard";
-import RepoList from "./components/RepoList";
-import "./App.css";
+import PersonalityCard from "./components/PersonalityCard";
 import LanguageChart from "./components/LanguageChart";
+import RepoList from "./components/RepoList";
+import ActivityFeed from "./components/ActivityFeed";
+import "./App.css";
+
+const headers = import.meta.env.VITE_GITHUB_TOKEN
+  ? { Authorization: `Bearer ${import.meta.env.VITE_GITHUB_TOKEN}` }
+  : {};
 
 export default function App() {
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [repos, setRepos] = useState([]);
+  const [events, setEvents] = useState([]);
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem("theme") || "dark";
@@ -32,20 +39,35 @@ export default function App() {
     setError("");
     setUser(null);
     setRepos([]);
+    setEvents([]);
     try {
       const res = await fetch(
-        `https://api.github.com/users/${encodeURIComponent(username)}`
+        `https://api.github.com/users/${encodeURIComponent(username)}`,
+        { headers }
       );
       if (res.status === 404) throw new Error("User not found 👻");
-      if (res.status === 403 || res.status === 429)
-        throw new Error("Rate limit hit, try again later ⏳");
+      if (res.status === 403 || res.status === 429) {
+        const reset = res.headers.get("x-ratelimit-reset");
+        const time = reset ? new Date(reset * 1000).toLocaleTimeString() : "a bit";
+        throw new Error(`Rate limit hit, try again after ${time} ⏳`);
+      }
       if (!res.ok) throw new Error("Something went wrong");
       const userData = await res.json();
-      const repoRes = await fetch(
-        `https://api.github.com/users/${userData.login}/repos?per_page=100&sort=updated`
-      );
+
+      const [repoRes, eventRes] = await Promise.all([
+        fetch(
+          `https://api.github.com/users/${userData.login}/repos?per_page=100&sort=updated`,
+          { headers }
+        ),
+        fetch(
+          `https://api.github.com/users/${userData.login}/events/public?per_page=30`,
+          { headers }
+        ),
+      ]);
       if (!repoRes.ok) throw new Error("Couldn't load repos, try again later ⏳");
+
       setRepos(await repoRes.json());
+      setEvents(eventRes.ok ? await eventRes.json() : []);
       setUser(userData);
     } catch (err) {
       setError(err.message);
@@ -66,7 +88,9 @@ export default function App() {
       <SearchBar onSearch={searchUser} loading={loading} />
       {error && <p role="alert">{error}</p>}
       {user && <ProfileCard user={user} />}
+      {user && <PersonalityCard repos={repos} events={events} />}
       {user && <LanguageChart repos={repos} />}
+      {user && <ActivityFeed events={events} />}
       {user && <RepoList repos={repos} />}
     </main>
   );

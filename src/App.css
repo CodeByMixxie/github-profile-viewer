@@ -48,3 +48,11 @@ a { color: var(--accent); }
 .legend { list-style: none; margin: 0; padding: 0; text-align: left; }
 .legend li { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
 .dot { width: 12px; height: 12px; border-radius: 50%; }
+
+.feed { list-style: none; margin: 0; padding: 0; text-align: left; }
+.feed li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--card); overflow-wrap: anywhere; }
+.feed small { opacity: 0.6; white-space: nowrap; }
+
+.personality { margin-top: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chip { padding: 8px 14px; background: var(--card); border: 2px solid var(--accent); border-radius: 999px; font-weight: 600; }
